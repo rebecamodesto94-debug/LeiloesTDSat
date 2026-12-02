@@ -121,11 +121,12 @@ public class vendasVIEW extends javax.swing.JFrame {
     private javax.swing.JToggleButton jToggleButton1;
     // End of variables declaration//GEN-END:variables
 
-    private void listarVendas() {
+   
+private void listarVendas() {
 
     ProdutosDAO dao = new ProdutosDAO();
 
-    ArrayList<ProdutosDTO> produtos = dao.listarProdutos();
+    ArrayList<ProdutosDTO> produtos = dao.listarProdutosVendidos();
 
     DefaultTableModel modelo =
             (DefaultTableModel) jTable1.getModel();
@@ -134,15 +135,12 @@ public class vendasVIEW extends javax.swing.JFrame {
 
     for (ProdutosDTO produto : produtos) {
 
-        if (produto.getStatus().equalsIgnoreCase("Vendido")) {
-
-            modelo.addRow(new Object[]{
-                produto.getId(),
-                produto.getNome(),
-                produto.getValor(),
-                produto.getStatus()
-            });
-        }
+        modelo.addRow(new Object[]{
+            produto.getId(),
+            produto.getNome(),
+            produto.getValor(),
+            produto.getStatus()
+        });
     }
-    }
-    }
+}
+}
